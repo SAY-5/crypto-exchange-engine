@@ -10,7 +10,7 @@ type OrderBook struct {
 func (book *OrderBook) addBuyOrder(order Order) {
 	n := len(book.BuyOrders)
 	var i int
-	for i := n - 1; i >= 0; i-- {
+	for i = n - 1; i >= 0; i-- {
 		buyOrder := book.BuyOrders[i]
 		if buyOrder.Price < order.Price {
 			break
@@ -19,8 +19,9 @@ func (book *OrderBook) addBuyOrder(order Order) {
 	if i == n-1 {
 		book.BuyOrders = append(book.BuyOrders, order)
 	} else {
-		copy(book.BuyOrders[i+1:], book.BuyOrders[i:])
-		book.BuyOrders[i] = order
+		book.BuyOrders = append(book.BuyOrders, Order{})
+		copy(book.BuyOrders[i+2:], book.BuyOrders[i+1:])
+		book.BuyOrders[i+1] = order
 	}
 }
 
@@ -28,7 +29,7 @@ func (book *OrderBook) addBuyOrder(order Order) {
 func (book *OrderBook) addSellOrder(order Order) {
 	n := len(book.SellOrders)
 	var i int
-	for i := n - 1; i >= 0; i-- {
+	for i = n - 1; i >= 0; i-- {
 		sellOrder := book.SellOrders[i]
 		if sellOrder.Price > order.Price {
 			break
@@ -37,8 +38,9 @@ func (book *OrderBook) addSellOrder(order Order) {
 	if i == n-1 {
 		book.SellOrders = append(book.SellOrders, order)
 	} else {
-		copy(book.SellOrders[i+1:], book.SellOrders[i:])
-		book.SellOrders[i] = order
+		book.SellOrders = append(book.SellOrders, Order{})
+		copy(book.SellOrders[i+2:], book.SellOrders[i+1:])
+		book.SellOrders[i+1] = order
 	}
 }
 
